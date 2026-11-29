@@ -38,8 +38,10 @@ Feel free to create a PR if you see something missing!
     - sets `_DEV_VERSION_` in `addons\main\debug_mode.hpp` to `1` (dev) or `0` (stable)
     - creates `meta.cpp`, builds via hemtt and attaches the .zip to the Github Release
     - Updates the existing Steam Workshop item, using the release notes as changelog; title, and if present `.steam\description.md` / `.steam\preview.png`, are synced to the Workshop page
+      - `.steam\dev\description.md` / `.steam\dev\preview.png` override them for the DEV item - delete a file to leave that field untouched on Steam
       - Requires Steam Account that Owns Arma3. It is strongly advised to aquire a secondary account if you wish to use the release->Steamworkshop feature
-    - optionally announces the release on Discord ("Stable Release!" / "Dev Release!") once the upload succeeded
+    - optionally announces the release on Discord ("<mod-name> Stable/Dev got updated - Version 1.2.3.") once the upload succeeded, to up to two webhooks (`DISCORD_WEBHOOK_URL`, `DISCORD_WEBHOOK_URL_EXTENDED`)
+    - optionally binarizes the models with Arma 3 Tools (`ARMA3_TOOLS_URL` secret)
   - `Validate: HEMTT` / `Validate: Config` / `Validate: Stringtable` - on push & PR: `hemtt check`, config style (tabs, brackets, class formatting), stringtable rules
   - `Update: Translation Issue` - on stringtable changes, keeps a "Translations" issue updated with the `hemtt localization coverage` report (creates the issue if needed)
   - `Sync: Labels` - run manually, applies the labels from `.github\labels.yml` to the repo (optionally removes all unlisted labels)
@@ -78,6 +80,7 @@ Feel free to create a PR if you see something missing!
    - first run with `Dry run` ticked to see what would change
    - set `remove_unlisted: true` in `.github\labels.yml` to also remove githubs default labels
 2. Optional: set up and enable `.github\workflows\release_steam.yml` (Steam / Discord)
+   - fill in or delete `.steam\description.md`, `.steam\preview.png` and `.steam\dev\` - every release overwrites the Workshop description and preview with them
 
 ### Per New Addon
 
