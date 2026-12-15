@@ -27,6 +27,6 @@ jobs:
         with:
           case-sensitive: 'false'           # accept Package 'Main' with keys 'STR_<prefix>_main_...'
         #   prefix: 'mod'                   # default: 'prefix' from .hemtt/project.toml
-        #   exclude: |                      # paths to skip, one glob per line
-        #     include/*
+          exclude: |                        # paths to skip, one glob per line. The test missions are not addons: other names and keys
+            .hemtt/missions/*
         #   skip-checks: 'project-name'     # project-name, package-name, key-prefix, english-first, no-original, whitespace
