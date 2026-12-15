@@ -32,11 +32,11 @@
 #define EXAMPLE "STR_mptest_group_example"
 #define YES_NO [["works", "STR_mptest_ui_works", "PASS"], ["broken", "STR_mptest_ui_broken", "FAIL"]]
 
-// a teleport link: [text, expression]
-private _fnc_go = { [format ["STR_mptest_go_%1", _this], format ["[""%1""] call mptest_fnc_teleport", _this]] };
-
-// a link that sets the scene up again
-private _fnc_again = { ["STR_mptest_again", format ["[""%1""] call mptest_fnc_setup", _this]] };
+// the links of every task: build its scene and go there, also again, and back to the start
+private _fnc_links = { [
+    ["STR_mptest_go_setup", format ["[""%1""] spawn mptest_fnc_setup", _this]],
+    ["STR_mptest_go_back", "call mptest_fnc_back"]
+] };
 
 private _fnc_test = {
     params ["_id", "_group", "_type", "_steps", ["_more", []]];
@@ -45,7 +45,8 @@ private _fnc_test = {
         ["title", format ["STR_mptest_%1_title", _id]],
         ["why", format ["STR_mptest_%1_why", _id]],
         ["who", format ["STR_mptest_%1_who", _id]],
-        ["expected", format ["STR_mptest_%1_expected", _id]]
+        ["expected", format ["STR_mptest_%1_expected", _id]],
+        ["links", _id call _fnc_links]
     ];
     _test merge [createHashMapFromArray _more, true];
     _test
@@ -55,10 +56,10 @@ private _fnc_test = {
 [
     // the game decides alone
     ["X01", EXAMPLE, "walk", [
-        ["STR_mptest_X01_1", "client", { !isNil "mptest_flag" && { player distance mptest_flag < 5 } }]
+        ["STR_mptest_X01_1"],
+        ["STR_mptest_X01_2", "client", { player distance (missionNamespace getVariable ["mptest_flag", objNull]) < 5 }]
     ], [
-        ["target", { missionNamespace getVariable ["mptest_flag", objNull] }],
-        ["links", ["flag" call _fnc_go]]
+        ["target", { missionNamespace getVariable ["mptest_flag", objNull] }]
     ]] call _fnc_test,
 
     // only the player can judge this one
@@ -68,7 +69,6 @@ private _fnc_test = {
     ], [
         ["question", "STR_mptest_X02_question"],
         ["answers", YES_NO],
-        ["target", { missionNamespace getVariable ["mptest_flag", objNull] }],
-        ["links", ["flag" call _fnc_go, "flag" call _fnc_again]]
+        ["target", { missionNamespace getVariable ["mptest_flag", objNull] }]
     ]] call _fnc_test
 ]

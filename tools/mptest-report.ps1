@@ -77,12 +77,14 @@ if ($files.Count -eq 0) { Write-Host 'No RPT files given.' -ForegroundColor Red;
 
 # ---------------------------------------------------------------- test titles from the mission (stringtable.xml)
 $titles = [ordered]@{}
+$questions = @{}    # tests that ask the player something
 $testsFile = Join-Path $missionDir 'stringtable.xml'
 if (Test-Path -LiteralPath $testsFile) {
     $strings = New-Object Xml.XmlDocument
     $strings.Load((Resolve-Path -LiteralPath $testsFile).Path)
     foreach ($key in $strings.SelectNodes('//Key')) {
         if ($key.ID -match '^STR_mptest_([A-Z]\d\d)_title$') { $titles[$Matches[1]] = $key.English }
+        if ($key.ID -match '^STR_mptest_([A-Z]\d\d)_question$') { $questions[$Matches[1]] = $true }
     }
 }
 
@@ -189,6 +191,8 @@ foreach ($test in $order) {
     $latest = @($auto | Group-Object Machine, Check | ForEach-Object { $_.Group | Sort-Object Time | Select-Object -Last 1 })
     $autoFails = @($latest | Where-Object { $_.Status -eq 'FAIL' })
     $autoPass = @($latest | Where-Object { $_.Status -eq 'PASS' })
+    # "steps": the player did what the task says. That says nothing about the result when the task asks a question
+    $autoProof = @($autoPass | Where-Object { $_.Check -ne 'steps' -or -not $questions[$test] })
     $earlierFails = @($auto | Where-Object { $_.Status -eq 'FAIL' }).Count - $autoFails.Count
 
     # latest mark of each player
@@ -198,7 +202,7 @@ foreach ($test in $order) {
     $conflicts = New-Object System.Collections.Generic.List[string]
     if (($markResults -contains 'PASS') -and ($markResults -contains 'FAIL')) { $conflicts.Add('players disagree (PASS and FAIL)') }
     if ($autoFails.Count -gt 0 -and ($markResults -contains 'PASS')) { $conflicts.Add('marked PASS, but an automatic check failed') }
-    if ($autoFails.Count -eq 0 -and $autoPass.Count -gt 0 -and ($markResults -contains 'FAIL')) { $conflicts.Add('marked FAIL, but every automatic check passed') }
+    if ($autoFails.Count -eq 0 -and $autoProof.Count -gt 0 -and ($markResults -contains 'FAIL')) { $conflicts.Add('marked FAIL, but every automatic check passed') }
     $versions = @($latest | Where-Object { $_.Check -eq 'versions' } | Select-Object -ExpandProperty Details -Unique)
     if ($versions.Count -gt 1) { $conflicts.Add("different mod versions on the machines ($($versions.Count) variants)") }
 
@@ -209,9 +213,9 @@ foreach ($test in $order) {
         $verdict = 'PASS'
     } elseif ($markResults.Count -gt 0) {
         $verdict = 'SKIP'
-    } elseif ($autoPass.Count -gt 0) {
+    } elseif ($autoProof.Count -gt 0) {
         $verdict = 'PASS (auto)'
-    } elseif ($infos.Count -gt 0) {
+    } elseif ($infos.Count -gt 0 -and -not $questions[$test]) {
         $verdict = 'INFO only'
     }
     if ($verdict -eq 'FAIL') { $anyFail = $true }

@@ -102,6 +102,10 @@
             <English>Close</English>
             <German>Schließen</German>
         </Key>
+        <Key ID="STR_mptest_ui_ready">
+            <English>Ready: %1. The steps and your answer are in the map, under Tasks.</English>
+            <German>Bereit: %1. Die Schritte und deine Antwort stehen auf der Karte unter Aufgaben.</German>
+        </Key>
         <Key ID="STR_mptest_ui_yourMark">
             <English>Your answer:</English>
             <German>Deine Antwort:</German>
@@ -111,13 +115,13 @@
             <English>Example</English>
             <German>Beispiel</German>
         </Key>
-        <Key ID="STR_mptest_go_flag">
-            <English>The flag</English>
-            <German>Die Flagge</German>
+        <Key ID="STR_mptest_go_setup">
+            <English>Set up and take me there</English>
+            <German>Aufbauen und dorthin teleportieren</German>
         </Key>
-        <Key ID="STR_mptest_again">
-            <English>Set this up again</English>
-            <German>Noch einmal aufbauen</German>
+        <Key ID="STR_mptest_go_back">
+            <English>Back to the start</English>
+            <German>Zurück zum Start</German>
         </Key>
         <Key ID="STR_mptest_X01_title">
             <English>Walk to the flag</English>
@@ -132,6 +136,10 @@
             <German>Du</German>
         </Key>
         <Key ID="STR_mptest_X01_1">
+            <English>Click 'Set up and take me there' below. The same link starts the task over.</English>
+            <German>Klicke unten auf 'Aufbauen und dorthin teleportieren'. Derselbe Link startet die Aufgabe neu.</German>
+        </Key>
+        <Key ID="STR_mptest_X01_2">
             <English>Walk to the flag, closer than 5 m.</English>
             <German>Geh zur Flagge, näher als 5 m.</German>
         </Key>
@@ -152,8 +160,8 @@
             <German>Du</German>
         </Key>
         <Key ID="STR_mptest_X02_1">
-            <English>Click 'The flag' below.</English>
-            <German>Klicke unten auf 'Die Flagge'.</German>
+            <English>Click 'Set up and take me there' below. The same link starts the task over.</English>
+            <German>Klicke unten auf 'Aufbauen und dorthin teleportieren'. Derselbe Link startet die Aufgabe neu.</German>
         </Key>
         <Key ID="STR_mptest_X02_2">
             <English>Look at the flag.</English>

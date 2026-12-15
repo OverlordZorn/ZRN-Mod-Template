@@ -33,9 +33,11 @@ class CfgFunctions {
         // CHANGE: the tasks of your mod, and what they need in the mission
         class core {
             file = "functions";
+            class back {};
+            class clean {};
             class preInit { preInit = 1; };
+            class scene {};
             class setup {};
-            class teleport {};
             class tests {};
         };
     };

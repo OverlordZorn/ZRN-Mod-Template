@@ -107,8 +107,8 @@ uiSleep 4;
     _x params ["_name", "_unit"];
     private _tasks = createHashMapFromArray (([_unit, "tasks"] call _fnc_ask) param [0, []]);
     ["X01", (_tasks getOrDefault ["X01", ""]) isEqualTo "SUCCEEDED", format ["detected step reaches %1 | X01 %2", _name, _tasks getOrDefault ["X01", "?"]]] call _fnc_check;
-    // two players have to answer X02, one did
-    ["X02", (_tasks getOrDefault ["X02", ""]) isEqualTo "CREATED", format ["one answer of two on %1 | X02 %2", _name, _tasks getOrDefault ["X02", "?"]]] call _fnc_check;
+    // two players have to answer X02, one did: still open. The player's current task is "ASSIGNED"
+    ["X02", (_tasks getOrDefault ["X02", ""]) in ["CREATED", "ASSIGNED"], format ["one answer of two on %1 | X02 %2", _name, _tasks getOrDefault ["X02", "?"]]] call _fnc_check;
 } forEach [["client 1", _player1], ["client 2", _player2]];
 
 "DONE" call _fnc_runner;

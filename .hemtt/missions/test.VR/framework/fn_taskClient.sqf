@@ -43,6 +43,8 @@ while { true } do {
         { player removeSimpleTask _x } forEach (values mptest_tasks + values _parents);
         _targets = createHashMap;
         _seen = createHashMap;
+        // the new tasks are all open: forget the old states, so the decided ones are set again
+        _states = createHashMap;
         if !( player diarySubjectExists "mptest_tasks" ) then {
             player createDiarySubject ["mptest_tasks", localize "STR_mptest_ui_subject"];
             _records = createHashMap;
@@ -81,7 +83,9 @@ while { true } do {
             private _state = _entry select 2;
             private _old = _states getOrDefault [_id, ""];
             _states set [_id, _state];
-            _task setTaskState _state;
+            // "CREATED" takes the current task away from the player. The current one is open anyway ("Assigned"): leave it
+            private _isCurrent = currentTask player isEqualTo _task;
+            if ( _state isNotEqualTo _old && { !(_isCurrent && { _state isEqualTo "CREATED" }) } ) then { _task setTaskState _state };
             if ( _old isNotEqualTo "" && { _state isNotEqualTo _old } && { _state isNotEqualTo "CREATED" } ) then {
                 private _class = createHashMapFromArray [["SUCCEEDED", "TaskSucceeded"], ["FAILED", "TaskFailed"], ["CANCELED", "TaskCanceled"]] get _state;
                 [_class, ["", _title]] call BIS_fnc_showNotification;
@@ -128,6 +132,8 @@ while { true } do {
         private _index = _tests findIf { (_states get (_x get "id")) isEqualTo "CREATED" };
         if ( _index != -1 ) then {
             private _next = _tests select _index;
+            // the game ignores the task it had last, even when it isn't current any more: taskNull first
+            player setCurrentTask taskNull;
             player setCurrentTask (mptest_tasks get (_next get "id"));
             ["TaskAssigned", ["", localize (_next get "title")]] call BIS_fnc_showNotification;
         };
