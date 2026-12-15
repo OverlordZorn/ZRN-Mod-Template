@@ -2,7 +2,8 @@
 * Author: Zorn
 * The unattended scenario with two clients (dedicated server, scheduled). Runs only with a file scenario.txt in the
 * mission (tools\mptest-local.ps1). The server leads:
-* - "START client1" / "START client2" and "DONE" in its RPT tell the runner what to do,
+* - "START client1" / "START client2" and "DONE" in its RPT tell the runner what to do; "STOP client2" lets a client leave
+*   on purpose,
 * - _fnc_ask lets a client do one step (mptest_fnc_scenarioClient) and waits for the answer, always with a time limit,
 * - results go to the log under the ids of the player tests, starting with "2P".
 * Keep the order: empty server, client 1, change something, client 2 joins late. The third step finds the JIP bugs.

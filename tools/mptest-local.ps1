@@ -7,7 +7,8 @@
       1. builds the mod (hemtt build, no file patching: the file-patching junction of other checkouts doesn't matter),
       2. packs the mission with scenario.txt (tools\mptest-pack.ps1 -Scenario) into the game's MPMissions folder,
       3. starts the game as a dedicated server (arma3_x64.exe -server) in LAN mode and lets it run without players,
-      4. starts client 1 and client 2 when the mission asks for them (fn_scenario.sqf), client 2 joins in progress,
+      4. starts client 1 and client 2 when the mission asks for them (fn_scenario.sqf), client 2 joins in progress;
+         "STOP client2" closes one again, for a player who leaves,
       5. waits for the end of the scenario, closes the processes it started - no others - and removes the mission PBO,
       6. collects the RPTs in .hemttout\mptest-local\<time>\ and runs tools\mptest-report.ps1 on them.
 
@@ -172,6 +173,7 @@ try {
 
     $deadline = (Get-Date).AddMinutes($TimeoutMinutes)
     $shown = 0
+    $stopped = @()
     while ($true) {
         Start-Sleep -Seconds 2
         $rpt = Get-Rpt $started[0]
@@ -182,11 +184,21 @@ try {
             $line = $lines[$shown]
             $shown++
             if ($line -match '^START client(\d)$') { Start-Client ([int] $Matches[1]) }
+            elseif ($line -match '^STOP (client\d)$') {
+                # leaves on purpose: the end of its process is no problem then
+                $entry = $started | Where-Object { $_.Name -eq $Matches[1] }
+                if ($entry -and -not $entry.Process.HasExited) {
+                    $stopped += $entry.Name
+                    [void] $entry.Process.CloseMainWindow()
+                    if (-not $entry.Process.WaitForExit(15000)) { $entry.Process.Kill(); [void] $entry.Process.WaitForExit(10000) }
+                    Write-Host "$(Get-Date -Format HH:mm:ss) closed $($entry.Name) (pid $($entry.Process.Id)), asked by the scenario"
+                }
+            }
             elseif ($line -eq 'DONE' -or ($StopAt -ne '' -and $line -eq $StopAt)) { $finished = $true }
         }
         if ($finished) { break }
 
-        $gone = @($started | Where-Object { $_.Process.HasExited })
+        $gone = @($started | Where-Object { $_.Process.HasExited -and $_.Name -notin $stopped })
         if ($gone) { $problem = "$($gone[0].Name) quit before the end of the scenario"; break }
         if ((Get-Date) -gt $deadline) { $problem = "the scenario did not finish within $TimeoutMinutes minutes"; break }
     }
