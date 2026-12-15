@@ -23,7 +23,8 @@ Feel free to create a PR if you see something missing!
 - HEMTT
   - hemtt's project.toml
   - hemtt's launch.toml
-    - simple Editor Test Mission `test.VR` to be used with `hemtt launch test`
+    - Editor Test Mission `test.VR` to be used with `hemtt launch test`: the map's task list says what to look at, and takes your answer and a note
+    - Multiplayer Test Mission `mptest.VR`: the same task list for several players, and a round that runs by itself, see [Testing](#testing)
   - hemtt's lints.toml
 
 - GITHUB - every workflow is a thin wrapper around the central [A3-AZ/a3_workflows](https://github.com/A3-AZ/a3_workflows) (`@v1`), so fixes arrive without a template sync
@@ -48,6 +49,10 @@ Feel free to create a PR if you see something missing!
 
 - TOOLS
   - `new-addon.bat` / `new-addon.ps1` - creates a new addon from the default addon, see [Per New Addon](#per-new-addon)
+  - `autotest.ps1` - runs the automated tests of `autotest.VR` in the game and reports the result
+  - `mptest-local.ps1` - multiplayer test on one PC: a dedicated server and two clients, without anyone at the game
+  - `mptest-pack.ps1` - packs `mptest.VR` into a PBO for a dedicated server
+  - `mptest-report.ps1` - reads the test results and answers from the RPTs of the server and all players
   - `readme-workshop.bat` / `readme-workshop.ps1` - converts `README.md` into a Steam Workshop description, see [Steam Workshop Description](#steam-workshop-description)
 
 - Automated Version Bumping
@@ -55,6 +60,20 @@ Feel free to create a PR if you see something missing!
   - MAJOR.MINOR.PATCH from the release tag when releasing through the github action
 
 
+
+## TESTING
+
+| Mission | For | Start |
+|---|---|---|
+| `autotest.VR` | everything a machine can decide | `.\tools\autotest.ps1` |
+| `test.VR` | what one person has to see, hear or click | `hemtt launch test`, then Map > Tasks |
+| `mptest.VR` | dedicated server, late joiners, several players | `.\tools\mptest-local.ps1`, or with players: `.\tools\mptest-pack.ps1` |
+
+The tasks of `test.VR` and `mptest.VR` are in `functions\fn_tests.sqf`, their texts in `stringtable.xml`. Both come with a small example around a flag: search for `CHANGE`. The `framework` folder is the same in both and stays as it is.
+
+Read your answers after a look around with `.\tools\mptest-report.ps1 -Mission test.VR`.
+
+The skills [`arma3-autotest` and `arma3-mp-test`](https://github.com/OverlordZorn/zorns-arma3-skills) for Claude Code explain how to write and run the tests.
 
 ## HOW TO SETUP
 

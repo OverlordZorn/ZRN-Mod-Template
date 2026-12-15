@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="MP test">
+    <Package name="mptest">
+        <!-- the framework's own texts: keep every key -->
+        <Key ID="STR_mptest_ui_subject">
+            <English>MP test: tasks</English>
+            <German>MP-Test: Aufgaben</German>
+        </Key>
+        <Key ID="STR_mptest_ui_why">
+            <English>Why</English>
+            <German>Warum</German>
+        </Key>
+        <Key ID="STR_mptest_ui_who">
+            <English>Who is needed</English>
+            <German>Wer wird gebraucht</German>
+        </Key>
+        <Key ID="STR_mptest_ui_steps">
+            <English>What to do</English>
+            <German>Was zu tun ist</German>
+        </Key>
+        <Key ID="STR_mptest_ui_detected">
+            <English>Steps with a box are ticked off by the game.</English>
+            <German>Schritte mit Kästchen hakt das Spiel selbst ab.</German>
+        </Key>
+        <Key ID="STR_mptest_ui_expected">
+            <English>What should happen</English>
+            <German>Was passieren soll</German>
+        </Key>
+        <Key ID="STR_mptest_ui_go">
+            <English>Take me there</English>
+            <German>Dorthin teleportieren</German>
+        </Key>
+        <Key ID="STR_mptest_ui_ask">
+            <English>Did it work?</English>
+            <German>Hat es funktioniert?</German>
+        </Key>
+        <Key ID="STR_mptest_ui_askAuto">
+            <English>The game decides this one. Is something wrong anyway?</English>
+            <German>Das entscheidet das Spiel. Stimmt trotzdem etwas nicht?</German>
+        </Key>
+        <Key ID="STR_mptest_ui_works">
+            <English>Works</English>
+            <German>Funktioniert</German>
+        </Key>
+        <Key ID="STR_mptest_ui_broken">
+            <English>Doesn't work</English>
+            <German>Funktioniert nicht</German>
+        </Key>
+        <Key ID="STR_mptest_ui_skip">
+            <English>Skip</English>
+            <German>Überspringen</German>
+        </Key>
+        <Key ID="STR_mptest_ui_note">
+            <English>Add a note</English>
+            <German>Notiz schreiben</German>
+        </Key>
+        <Key ID="STR_mptest_ui_answers">
+            <English>Answers so far</English>
+            <German>Bisherige Antworten</German>
+        </Key>
+        <Key ID="STR_mptest_ui_nobody">
+            <English>Nobody has answered yet.</English>
+            <German>Noch niemand hat geantwortet.</German>
+        </Key>
+        <Key ID="STR_mptest_ui_groupText">
+            <English>Open one of the tasks below. Any order is fine.</English>
+            <German>Öffne eine der Aufgaben darunter. Die Reihenfolge ist egal.</German>
+        </Key>
+        <Key ID="STR_mptest_ui_overview">
+            <English>How it works</English>
+            <German>So geht es</German>
+        </Key>
+        <Key ID="STR_mptest_ui_overviewText">
+            <English>Open the tasks in the map. Each one says what to do, with whom, and what should happen. Click your answer at the end of the text. You can do the tasks in any order.</English>
+            <German>Öffne auf der Karte die Aufgaben. In jeder steht, was zu tun ist, mit wem, und was passieren soll. Klicke am Ende des Textes auf deine Antwort. Die Reihenfolge ist egal.</German>
+        </Key>
+        <Key ID="STR_mptest_ui_openChecklist">
+            <English>Open the checklist</English>
+            <German>Checkliste öffnen</German>
+        </Key>
+        <Key ID="STR_mptest_ui_checks">
+            <English>Run the checks (me and the server)</English>
+            <German>Checks jetzt (ich + Server)</German>
+        </Key>
+        <Key ID="STR_mptest_ui_checksAll">
+            <English>Run the checks (everyone)</English>
+            <German>Checks jetzt (alle Maschinen)</German>
+        </Key>
+        <Key ID="STR_mptest_ui_die">
+            <English>Test: die and respawn</English>
+            <German>Test: sterben (Respawn)</German>
+        </Key>
+        <Key ID="STR_mptest_ui_checklist">
+            <English>MP test checklist</English>
+            <German>MP-Test Checkliste</German>
+        </Key>
+        <Key ID="STR_mptest_ui_noteLabel">
+            <English>Note:</English>
+            <German>Notiz:</German>
+        </Key>
+        <Key ID="STR_mptest_ui_close">
+            <English>Close</English>
+            <German>Schließen</German>
+        </Key>
+        <Key ID="STR_mptest_ui_yourMark">
+            <English>Your answer:</English>
+            <German>Deine Antwort:</German>
+        </Key>
+        <!-- your tests: STR_mptest_group_<name>, STR_mptest_go_<point>, STR_mptest_<id>_... -->
+        <Key ID="STR_mptest_group_start">
+            <English>Getting started</English>
+            <German>Einstieg</German>
+        </Key>
+        <Key ID="STR_mptest_group_example">
+            <English>Example</English>
+            <German>Beispiel</German>
+        </Key>
+        <Key ID="STR_mptest_go_flag">
+            <English>The flag</English>
+            <German>Die Flagge</German>
+        </Key>
+        <Key ID="STR_mptest_E01_title">
+            <English>Wait for the first checks</English>
+            <German>Auf die ersten Checks warten</German>
+        </Key>
+        <Key ID="STR_mptest_E01_why">
+            <English>The game checks first that everyone has the same mods.</English>
+            <German>Das Spiel prüft zuerst, ob alle dieselben Mods haben.</German>
+        </Key>
+        <Key ID="STR_mptest_E01_who">
+            <English>1 player</English>
+            <German>1 Spieler</German>
+        </Key>
+        <Key ID="STR_mptest_E01_1">
+            <English>Wait until the checks are done.</English>
+            <German>Warte, bis die Checks fertig sind.</German>
+        </Key>
+        <Key ID="STR_mptest_E01_expected">
+            <English>No line with 'FAIL' shows up in the chat.</English>
+            <German>Im Chat erscheint keine Zeile mit 'FAIL'.</German>
+        </Key>
+        <Key ID="STR_mptest_X01_title">
+            <English>Meet at the flag</English>
+            <German>An der Flagge treffen</German>
+        </Key>
+        <Key ID="STR_mptest_X01_why">
+            <English>Shows a test that the game decides alone.</English>
+            <German>Zeigt einen Test, den das Spiel allein entscheidet.</German>
+        </Key>
+        <Key ID="STR_mptest_X01_who">
+            <English>1 player</English>
+            <German>1 Spieler</German>
+        </Key>
+        <Key ID="STR_mptest_X01_1">
+            <English>Walk to the flag, closer than 5 m.</English>
+            <German>Geh zur Flagge, näher als 5 m.</German>
+        </Key>
+        <Key ID="STR_mptest_X01_expected">
+            <English>The step is ticked off for everyone.</English>
+            <German>Der Schritt wird bei allen abgehakt.</German>
+        </Key>
+        <Key ID="STR_mptest_X02_title">
+            <English>Same flag for everyone</English>
+            <German>Dieselbe Flagge für alle</German>
+        </Key>
+        <Key ID="STR_mptest_X02_why">
+            <English>Shows a test that only people can judge.</English>
+            <German>Zeigt einen Test, den nur Menschen beurteilen können.</German>
+        </Key>
+        <Key ID="STR_mptest_X02_who">
+            <English>2 players</English>
+            <German>2 Spieler</German>
+        </Key>
+        <Key ID="STR_mptest_X02_1">
+            <English>One player walks to the flag.</English>
+            <German>Ein Spieler geht zur Flagge.</German>
+        </Key>
+        <Key ID="STR_mptest_X02_2">
+            <English>Both look at it and compare: is it up or down?</English>
+            <German>Beide sehen hin und vergleichen: ist sie oben oder unten?</German>
+        </Key>
+        <Key ID="STR_mptest_X02_expected">
+            <English>Both see the same.</English>
+            <German>Beide sehen dasselbe.</German>
+        </Key>
+        <Key ID="STR_mptest_X02_question">
+            <English>Did both of you see the same?</English>
+            <German>Habt ihr beide dasselbe gesehen?</German>
+        </Key>
+    </Package>
+</Project>

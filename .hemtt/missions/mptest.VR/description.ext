@@ -1,0 +1,67 @@
+// Multiplayer test mission. Works on a dedicated server, a hosted server and in the singleplayer preview.
+//   hemtt launch default mptest       (editor, singleplayer preview)
+//   .\tools\mptest-local.ps1          (dedicated server and two clients on this PC, unattended)
+//   .\tools\mptest-pack.ps1           (PBO for a dedicated server)
+//   .\tools\mptest-report.ps1 <RPTs>  (evaluates the tagged lines of the server and client RPTs)
+// Nothing of this mission ships in the mod.
+
+// CHANGE: names. mptest_logTag is the tag of the log lines, read by tools\mptest-report.ps1
+onLoadName = "MP test";
+onLoadMission = "Open the map and look at your tasks.";
+briefingName = "MP test";
+author = "Zorn";
+mptest_logTag = "~PREFIX~_MPTEST";
+
+enableDebugConsole = 1;
+
+// no debriefing: it waits for someone to press continue
+debriefing = 0;
+
+class Header {
+    gameType = "Coop";
+    minPlayers = 1;
+    maxPlayers = 4;
+};
+
+// respawn at the marker of initServer.sqf, not at the start
+respawn = 3;
+respawnDelay = 5;
+respawnOnStart = -1;
+respawnDialog = 0;
+respawnTemplates[] = {};
+
+// empty slots stay empty
+disabledAI = 1;
+joinUnassigned = 0;
+
+class CfgFunctions {
+    class mptest {
+        // general part: tasks, checklist, log. Needs no mod. Don't change it per mod
+        class framework {
+            file = "framework";
+            class log {};
+            class machineId {};
+            class mark {};
+            class openChecklist {};
+            class serverMark {};
+            class taskAnswer {};
+            class taskClient {};
+            class taskReport {};
+            class taskServer {};
+            class taskSteps {};
+            class taskText {};
+            class test {};
+        };
+        // CHANGE: the tests, checks and the scenario of your mod
+        class core {
+            file = "functions";
+            class preInit { preInit = 1; };
+            class runChecks {};
+            class scenario {};
+            class scenarioClient {};
+            class setFlag {};
+            class teleport {};
+            class tests {};
+        };
+    };
+};

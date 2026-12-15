@@ -1,0 +1,42 @@
+// Test mission for a look around:  hemtt launch test
+// Map > Tasks lists what to look at. The list is functions\fn_tests.sqf, the texts are in stringtable.xml.
+// Read the answers afterwards:  .\tools\mptest-report.ps1 -Mission test.VR
+// What a machine can decide belongs into autotest.VR, what needs a second player into mptest.VR.
+// Nothing of this mission ships in the mod.
+
+author = "Zorn";
+mptest_logTag = "~PREFIX~_TEST";
+
+enableDebugConsole = 1;
+
+// no debriefing: it waits for someone to press continue
+debriefing = 0;
+
+class CfgFunctions {
+    class mptest {
+        // general part, the same as in mptest.VR. Don't change it per mod
+        class framework {
+            file = "framework";
+            class log {};
+            class machineId {};
+            class mark {};
+            class openChecklist {};
+            class serverMark {};
+            class taskAnswer {};
+            class taskClient {};
+            class taskReport {};
+            class taskServer {};
+            class taskSteps {};
+            class taskText {};
+            class test {};
+        };
+        // CHANGE: the tasks of your mod, and what they need in the mission
+        class core {
+            file = "functions";
+            class preInit { preInit = 1; };
+            class setup {};
+            class teleport {};
+            class tests {};
+        };
+    };
+};

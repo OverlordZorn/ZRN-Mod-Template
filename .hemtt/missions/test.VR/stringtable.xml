@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="Test mission">
+    <Package name="mptest">
+        <!-- the framework's own texts: keep every key -->
+        <Key ID="STR_mptest_ui_subject">
+            <English>MP test: tasks</English>
+            <German>MP-Test: Aufgaben</German>
+        </Key>
+        <Key ID="STR_mptest_ui_why">
+            <English>Why</English>
+            <German>Warum</German>
+        </Key>
+        <Key ID="STR_mptest_ui_who">
+            <English>Who is needed</English>
+            <German>Wer wird gebraucht</German>
+        </Key>
+        <Key ID="STR_mptest_ui_steps">
+            <English>What to do</English>
+            <German>Was zu tun ist</German>
+        </Key>
+        <Key ID="STR_mptest_ui_detected">
+            <English>Steps with a box are ticked off by the game.</English>
+            <German>Schritte mit Kästchen hakt das Spiel selbst ab.</German>
+        </Key>
+        <Key ID="STR_mptest_ui_expected">
+            <English>What should happen</English>
+            <German>Was passieren soll</German>
+        </Key>
+        <Key ID="STR_mptest_ui_go">
+            <English>Take me there</English>
+            <German>Dorthin teleportieren</German>
+        </Key>
+        <Key ID="STR_mptest_ui_ask">
+            <English>Did it work?</English>
+            <German>Hat es funktioniert?</German>
+        </Key>
+        <Key ID="STR_mptest_ui_askAuto">
+            <English>The game decides this one. Is something wrong anyway?</English>
+            <German>Das entscheidet das Spiel. Stimmt trotzdem etwas nicht?</German>
+        </Key>
+        <Key ID="STR_mptest_ui_works">
+            <English>Works</English>
+            <German>Funktioniert</German>
+        </Key>
+        <Key ID="STR_mptest_ui_broken">
+            <English>Doesn't work</English>
+            <German>Funktioniert nicht</German>
+        </Key>
+        <Key ID="STR_mptest_ui_skip">
+            <English>Skip</English>
+            <German>Überspringen</German>
+        </Key>
+        <Key ID="STR_mptest_ui_note">
+            <English>Add a note</English>
+            <German>Notiz schreiben</German>
+        </Key>
+        <Key ID="STR_mptest_ui_answers">
+            <English>Answers so far</English>
+            <German>Bisherige Antworten</German>
+        </Key>
+        <Key ID="STR_mptest_ui_nobody">
+            <English>Nobody has answered yet.</English>
+            <German>Noch niemand hat geantwortet.</German>
+        </Key>
+        <Key ID="STR_mptest_ui_groupText">
+            <English>Open one of the tasks below. Any order is fine.</English>
+            <German>Öffne eine der Aufgaben darunter. Die Reihenfolge ist egal.</German>
+        </Key>
+        <Key ID="STR_mptest_ui_overview">
+            <English>How it works</English>
+            <German>So geht es</German>
+        </Key>
+        <Key ID="STR_mptest_ui_overviewText">
+            <English>Open the tasks in the map. Each one says what to do, with whom, and what should happen. Click your answer at the end of the text. You can do the tasks in any order.</English>
+            <German>Öffne auf der Karte die Aufgaben. In jeder steht, was zu tun ist, mit wem, und was passieren soll. Klicke am Ende des Textes auf deine Antwort. Die Reihenfolge ist egal.</German>
+        </Key>
+        <Key ID="STR_mptest_ui_openChecklist">
+            <English>Open the checklist</English>
+            <German>Checkliste öffnen</German>
+        </Key>
+        <Key ID="STR_mptest_ui_checks">
+            <English>Run the checks (me and the server)</English>
+            <German>Checks jetzt (ich + Server)</German>
+        </Key>
+        <Key ID="STR_mptest_ui_checksAll">
+            <English>Run the checks (everyone)</English>
+            <German>Checks jetzt (alle Maschinen)</German>
+        </Key>
+        <Key ID="STR_mptest_ui_die">
+            <English>Test: die and respawn</English>
+            <German>Test: sterben (Respawn)</German>
+        </Key>
+        <Key ID="STR_mptest_ui_checklist">
+            <English>MP test checklist</English>
+            <German>MP-Test Checkliste</German>
+        </Key>
+        <Key ID="STR_mptest_ui_noteLabel">
+            <English>Note:</English>
+            <German>Notiz:</German>
+        </Key>
+        <Key ID="STR_mptest_ui_close">
+            <English>Close</English>
+            <German>Schließen</German>
+        </Key>
+        <Key ID="STR_mptest_ui_yourMark">
+            <English>Your answer:</English>
+            <German>Deine Antwort:</German>
+        </Key>
+        <!-- your tasks: STR_mptest_group_<name>, STR_mptest_go_<place>, STR_mptest_<id>_... -->
+        <Key ID="STR_mptest_group_example">
+            <English>Example</English>
+            <German>Beispiel</German>
+        </Key>
+        <Key ID="STR_mptest_go_flag">
+            <English>The flag</English>
+            <German>Die Flagge</German>
+        </Key>
+        <Key ID="STR_mptest_again">
+            <English>Set this up again</English>
+            <German>Noch einmal aufbauen</German>
+        </Key>
+        <Key ID="STR_mptest_X01_title">
+            <English>Walk to the flag</English>
+            <German>Zur Flagge gehen</German>
+        </Key>
+        <Key ID="STR_mptest_X01_why">
+            <English>Shows a task that the game ticks off by itself.</English>
+            <German>Zeigt eine Aufgabe, die das Spiel selbst abhakt.</German>
+        </Key>
+        <Key ID="STR_mptest_X01_who">
+            <English>You</English>
+            <German>Du</German>
+        </Key>
+        <Key ID="STR_mptest_X01_1">
+            <English>Walk to the flag, closer than 5 m.</English>
+            <German>Geh zur Flagge, näher als 5 m.</German>
+        </Key>
+        <Key ID="STR_mptest_X01_expected">
+            <English>The task is completed.</English>
+            <German>Die Aufgabe ist erledigt.</German>
+        </Key>
+        <Key ID="STR_mptest_X02_title">
+            <English>Look at the flag</English>
+            <German>Die Flagge ansehen</German>
+        </Key>
+        <Key ID="STR_mptest_X02_why">
+            <English>Shows a task that only you can judge.</English>
+            <German>Zeigt eine Aufgabe, die nur du beurteilen kannst.</German>
+        </Key>
+        <Key ID="STR_mptest_X02_who">
+            <English>You</English>
+            <German>Du</German>
+        </Key>
+        <Key ID="STR_mptest_X02_1">
+            <English>Click 'The flag' below.</English>
+            <German>Klicke unten auf 'Die Flagge'.</German>
+        </Key>
+        <Key ID="STR_mptest_X02_2">
+            <English>Look at the flag.</English>
+            <German>Sieh dir die Flagge an.</German>
+        </Key>
+        <Key ID="STR_mptest_X02_expected">
+            <English>The flag is white and at the top of its pole.</English>
+            <German>Die Flagge ist weiß und hängt oben am Mast.</German>
+        </Key>
+        <Key ID="STR_mptest_X02_question">
+            <English>Does it look right?</English>
+            <German>Sieht sie richtig aus?</German>
+        </Key>
+    </Package>
+</Project>
