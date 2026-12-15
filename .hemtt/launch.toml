@@ -27,9 +27,17 @@ workshop = [
 dlc = []
 
 
+# Test mission for a look around. Map > Tasks lists what to look at (test.VR\functions\fn_tests.sqf):
+#   hemtt launch test
 [test]
 extends = "default"
 mission = "test.VR"
+
+# Multiplayer test mission in the editor. Chain it last, after a modset:
+#   hemtt launch default mptest
+# tools\mptest-local.ps1 runs it unattended: a dedicated server and two clients on this PC.
+[mptest]
+mission = "mptest.VR"
 
 # Unattended test run: switches the mission to autotest.VR. Chain it last, after a modset:
 #   hemtt launch default autotest
