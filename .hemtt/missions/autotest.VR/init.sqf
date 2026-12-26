@@ -1,6 +1,6 @@
-// Autotest: run every suite once (or only those listed in suites.txt), then end the mission. init3DEN.sqf closes the game afterwards.
+// Autotest: run every suite once (or only the suites and tests listed in suites.txt), then end the mission. init3DEN.sqf closes the game afterwards.
 // To run the suites again from the debug console:  [] spawn autotest_fnc_runAll;
-// To run some suites:                              [["example"]] spawn autotest_fnc_runAll;
+// To run some suites or tests:                     [["example"]] spawn autotest_fnc_runAll;  [["T1.2"]] spawn ...
 
 if !( isServer ) exitWith {};
 
@@ -11,7 +11,7 @@ if !( isServer ) exitWith {};
     };
     uiSleep 1;
 
-    // only some suites: tools\autotest.ps1 -Suite a,b writes their names to suites.txt and deletes it after the run
+    // only some: tools\autotest.ps1 -Suite a,b -Test T1.2 writes the names and ids to suites.txt and deletes it after the run
     private _only = [];
     if ( fileExists "suites.txt" ) then {
         _only = ( (loadFile "suites.txt") splitString (", " + toString [9, 10, 13]) ) select { _x isNotEqualTo "" };
