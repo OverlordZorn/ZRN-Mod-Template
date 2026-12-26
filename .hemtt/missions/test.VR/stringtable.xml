@@ -62,6 +62,10 @@
             <English>Nobody has answered yet.</English>
             <German>Noch niemand hat geantwortet.</German>
         </Key>
+        <Key ID="STR_mptest_ui_yourTurn">
+            <English>%1 (%2 open, map &gt; Tasks)</English>
+            <German>%1 (%2 offen, Karte &gt; Aufgaben)</German>
+        </Key>
         <Key ID="STR_mptest_ui_groupText">
             <English>Open one of the tasks below. Any order is fine.</English>
             <German>Öffne eine der Aufgaben darunter. Die Reihenfolge ist egal.</German>

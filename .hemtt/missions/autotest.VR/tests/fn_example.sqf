@@ -7,6 +7,10 @@
 * Each test gets the suite's context hashmap (_ctx) - set something in one test, read it in a later one.
 * Ids are numbered by order (T<suite>.<test>): add new tests at the end, so existing ids stay the same.
 *
+* A test that waits for the person at the PC shows it, and gives them a time limit:
+*   ["Press F to light the cigarette"] call autotest_fnc_yourTurn;    // the sign goes away when the test ends
+*   ["lit within 60 s", [{ mymod_lit }, 60] call autotest_fnc_waitFor] call autotest_fnc_check;
+*
 * Arguments:
 * None
 *

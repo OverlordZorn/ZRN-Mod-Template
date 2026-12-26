@@ -4,7 +4,9 @@
 * language from the server's state (mptest_taskState), so late joiners see the current state too. Once a second:
 * - checks this client's step conditions and reports them to the server,
 * - takes over a changed state: task state, check boxes, answers; a notification only for a test that was decided,
-* - when the current task is decided, the next open one becomes the current task. Players may pick any other.
+* - when the current task is decided, the next open one becomes the current task. Players may pick any other,
+* - the sign "your turn" stands as long as a task waits for this player. Not for tasks of the type "wait", which the game
+*   decides alone, and not in the unattended round (tools\mptest-local.ps1).
 * After a respawn the tasks are created again for the new unit. Uses only commands of the game, no CBA.
 *
 * Arguments:
@@ -35,6 +37,7 @@ private _states = createHashMap;
 private _seen = createHashMap;
 private _targets = createHashMap;
 private _reported = createHashMap;
+private _unattended = fileExists "scenario.txt";
 
 while { true } do {
     // ------------------------------------------------------------ create: at the start and for a new unit
@@ -137,6 +140,23 @@ while { true } do {
             player setCurrentTask (mptest_tasks get (_next get "id"));
             ["TaskAssigned", ["", localize (_next get "title")]] call BIS_fnc_showNotification;
         };
+    };
+
+    // ------------------------------------------------------------ is it this player's turn?
+    if !( _unattended ) then {
+        private _me = call mptest_fnc_machineId;
+        private _mine = _tests select {
+            private _id = _x get "id";
+            (_states get _id) isEqualTo "CREATED"
+            && { (_x getOrDefault ["type", ""]) isNotEqualTo "wait" }
+            && { ((mptest_taskState get _id) select 1) findIf { (_x select 0) isEqualTo _me } == -1 }
+        };
+        private _sign = "";
+        if ( _mine isNotEqualTo [] ) then {
+            private _index = _mine findIf { (mptest_tasks get (_x get "id")) isEqualTo (currentTask player) };
+            _sign = format [localize "STR_mptest_ui_yourTurn", localize ((_mine select (_index max 0)) get "title"), count _mine];
+        };
+        [_sign, 10] call mptest_fnc_yourTurn;
     };
 
     // ------------------------------------------------------------ steps this client can detect
