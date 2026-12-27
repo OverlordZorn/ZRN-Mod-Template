@@ -5,6 +5,7 @@
 *   [<mptest_logTag of description.ext>] <UTC time> | <session> | <machine> | <test id> | <status> | <details>
 * Status: PASS, FAIL (automatic checks), INFO (measured facts), MARK (a player's PASS/FAIL/SKIP in the checklist).
 * Details of a check start with the check's name: "<check> | <value>". FAIL lines also go to the chat.
+* Give every check its own name: in a round with players, a later PASS with the same name replaces an earlier FAIL.
 *
 * Arguments:
 * 0: Test id, e.g. "R03" <STRING>

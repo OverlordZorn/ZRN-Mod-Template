@@ -11,6 +11,7 @@
       - keeps the lines of one session (default: the newest; -Session <id> or -AllSessions),
       - merges them by UTC time, drops the server's copies of client marks (same machine, test and number),
       - per test: the latest result of each automatic check per machine, the latest mark of each player,
+        checks that failed first and passed later (named in the verdict; with -Strict every FAIL line counts),
         conflicts (players disagree, a mark against the automatic result, different mod versions),
       - counts script errors in the RPTs that come from the mission or the mod (prefix in .hemtt\project.toml),
       - writes mptest-report-<session>.md next to the first RPT.
@@ -34,6 +35,9 @@ param(
     [switch] $AllSessions,
     # Also print every merged line, not only the summary.
     [switch] $Timeline,
+    # Every FAIL line of an automatic check counts, also when a check with the same name passed later. For rounds
+    # without players (mptest-local.ps1): nobody repeats a step there, so a later PASS doesn't take the FAIL back.
+    [switch] $Strict,
     # The mission in .hemtt\missions with the tag and the test titles. Default: mptest.<world>.
     [string] $Mission = 'mptest.*',
     # Where to write the markdown report. Default: next to the first RPT.
@@ -188,12 +192,24 @@ foreach ($test in $order) {
     $infos = @($lines | Where-Object { $_.Status -eq 'INFO' })
 
     # latest result of each check on each machine
-    $latest = @($auto | Group-Object Machine, Check | ForEach-Object { $_.Group | Sort-Object Time | Select-Object -Last 1 })
-    $autoFails = @($latest | Where-Object { $_.Status -eq 'FAIL' })
-    $autoPass = @($latest | Where-Object { $_.Status -eq 'PASS' })
+    $latest = New-Object System.Collections.Generic.List[object]
+    $autoFails = New-Object System.Collections.Generic.List[object]
+    $autoPass = New-Object System.Collections.Generic.List[object]
+    # the FAIL lines of checks that passed later: they don't fail the test, but nobody may miss them
+    $earlierFails = New-Object System.Collections.Generic.List[object]
+    foreach ($group in ($auto | Group-Object Machine, Check)) {
+        $last = $group.Group | Sort-Object Time | Select-Object -Last 1
+        $fails = @($group.Group | Where-Object { $_.Status -eq 'FAIL' })
+        $latest.Add($last)
+        if ($Strict -and $fails.Count -gt 0) { foreach ($f in $fails) { $autoFails.Add($f) } }
+        elseif ($last.Status -eq 'FAIL') { $autoFails.Add($last) }
+        else {
+            $autoPass.Add($last)
+            foreach ($f in $fails) { $earlierFails.Add($f) }
+        }
+    }
     # "steps": the player did what the task says. That says nothing about the result when the task asks a question
     $autoProof = @($autoPass | Where-Object { $_.Check -ne 'steps' -or -not $questions[$test] })
-    $earlierFails = @($auto | Where-Object { $_.Status -eq 'FAIL' }).Count - $autoFails.Count
 
     # latest mark of each player
     $lastMarks = @($marks | Group-Object Machine | ForEach-Object { $_.Group | Sort-Object Time | Select-Object -Last 1 })
@@ -263,7 +279,7 @@ foreach ($r in $results) {
         if ($note) { Write-Host "       note $($m.Machine): $note" -ForegroundColor DarkCyan }
     }
     foreach ($f in $r.FailLines) { Write-Host "       FAIL $($f.Machine): $($f.Details)" -ForegroundColor Red }
-    if ($r.EarlierFails -gt 0) { Write-Host "       ($($r.EarlierFails) earlier FAIL lines passed later)" -ForegroundColor DarkGray }
+    foreach ($f in $r.EarlierFails) { Write-Host "       FAIL first, PASS later $($f.Machine): $($f.Details)" -ForegroundColor Yellow }
     foreach ($c in $r.Conflicts) { Write-Host "       CONFLICT: $c" -ForegroundColor Magenta }
 }
 
@@ -298,9 +314,10 @@ Add-Md '## Failures, conflicts and notes'
 Add-Md ''
 foreach ($r in $results) {
     $notes = @($r.MarkLines | Where-Object { (($_.Details -split ' \| ', 3) | Select-Object -Index 2) })
-    if ($r.FailLines.Count -eq 0 -and $r.Conflicts.Count -eq 0 -and $notes.Count -eq 0) { continue }
+    if ($r.FailLines.Count -eq 0 -and $r.EarlierFails.Count -eq 0 -and $r.Conflicts.Count -eq 0 -and $notes.Count -eq 0) { continue }
     Add-Md "### $($r.Test) $($r.Title)"
     foreach ($f in $r.FailLines) { Add-Md "- FAIL ``$($f.Machine)``: $(Format-Cell $f.Details)" }
+    foreach ($f in $r.EarlierFails) { Add-Md "- FAIL first, PASS later ``$($f.Machine)``: $(Format-Cell $f.Details)" }
     foreach ($c in $r.Conflicts) { Add-Md "- CONFLICT: $c" }
     foreach ($n in $notes) { Add-Md "- Note ``$($n.Machine)`` ($((($n.Details -split ' \| ')[0]).Trim())): $(Format-Cell (($n.Details -split ' \| ', 3) | Select-Object -Index 2))" }
     Add-Md ''
@@ -328,6 +345,12 @@ Write-Host "Report: $Report"
 if ($anyFail -or $scriptErrors.Count -gt 0) {
     Write-Host ("Verdict: FAILED - {0} tests failed, {1} script errors, {2} open" -f $failed.Count, $scriptErrors.Count, $open.Count) -ForegroundColor Red
     exit 1
+}
+$repeated = @($results | Where-Object { $_.EarlierFails.Count -gt 0 } | ForEach-Object { $_.Test })
+if ($repeated) {
+    # two different checks with one name look the same as a repeated one: a person has to look
+    Write-Host ("Verdict: PASSED, but look at {0}: checks failed first and passed later - {1} open (not marked, no automatic result)" -f ($repeated -join ', '), $open.Count) -ForegroundColor Yellow
+    exit 0
 }
 Write-Host ("Verdict: PASSED - no failed test, {0} open (not marked, no automatic result)" -f $open.Count) -ForegroundColor Green
 exit 0

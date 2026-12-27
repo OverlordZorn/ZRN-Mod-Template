@@ -226,7 +226,7 @@ foreach ($entry in $started) {
 }
 if (-not $rpts) { Write-Host "Verdict: FAILED - $problem" -ForegroundColor Red; exit 1 }
 
-& (Join-Path $PSScriptRoot 'mptest-report.ps1') $run
+& (Join-Path $PSScriptRoot 'mptest-report.ps1') $run -Strict
 $code = $LASTEXITCODE
 
 # every script error, also from other mods (the report counts only those of the mission and this mod)
