@@ -11,5 +11,5 @@ hemtt.exe
 # 3DEN temporary mission copies
 /.hemtt/missions/**/~*
 
-# tools\autotest.ps1 -Suite: the suites of one run, deleted after it
+# tools\autotest.ps1 -Suite, -Test: what one run runs, deleted after it
 /.hemtt/missions/*/suites.txt
