@@ -51,6 +51,7 @@ class CfgFunctions {
             class taskSteps {};
             class taskText {};
             class test {};
+            class yourTurn {};
         };
         // CHANGE: the tests, checks and the scenario of your mod
         class core {

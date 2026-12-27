@@ -29,6 +29,7 @@ class CfgFunctions {
             class taskSteps {};
             class taskText {};
             class test {};
+            class yourTurn {};
         };
         // CHANGE: the tasks of your mod, and what they need in the mission
         class core {

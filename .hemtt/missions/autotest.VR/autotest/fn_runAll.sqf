@@ -90,7 +90,7 @@ private _counts = createHashMapFromArray [ ["PASSED", 0], ["FAILED", 0], ["SKIPP
 private _number = 0;
 private _progress = {
     params ["_id", "_name", "_seconds"];
-    hintSilent format ["Autotest\n\nTest %1 of %2 - %3\n%4\n\nrunning for %5 s", _number, _total, _id, _name, _seconds];
+    hintSilent format ["Autotest - runs by itself, nothing to do\n\nTest %1 of %2 - %3\n%4\n\nrunning for %5 s", _number, _total, _id, _name, _seconds];
 };
 
 {
@@ -127,6 +127,9 @@ private _progress = {
             };
             scriptDone _handle || { diag_tickTime > _end }
         };
+
+        // the sign goes with its test, also after a timeout or a script error
+        [] call autotest_fnc_yourTurn;
 
         private _note = "";
         if !( scriptDone _handle ) then {

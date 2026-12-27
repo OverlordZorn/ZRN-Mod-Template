@@ -23,6 +23,7 @@ class CfgFunctions {
             class runAll {};
             class skip {};
             class waitFor {};
+            class yourTurn {};
         };
     };
 
