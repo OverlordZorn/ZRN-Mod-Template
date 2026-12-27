@@ -30,6 +30,11 @@
       - reads the RPT of the game it waited on (matched by its start time), and warns when another game wrote an RPT
         during the run - its result may then belong to the other game.
 
+    -SecondMonitor opens the game in a window on the second monitor, so the main one stays free. The game gets a copy of
+    your Arma3.cfg with another window position; your own file stays as it is. Without a second monitor the game starts
+    as usual. Arma's start picture still opens on the main monitor and takes the focus for a few seconds, and tests
+    that move the mouse still need the PC.
+
 .EXAMPLE
     .\tools\autotest.ps1
     .\tools\autotest.ps1 default -Full
@@ -38,6 +43,7 @@
     .\tools\autotest.ps1 -Quick -Grep '[mymod][debug]'
     .\tools\autotest.ps1 -Rpt last
     .\tools\autotest.ps1 default -Suite queue -WaitMinutes 120
+    .\tools\autotest.ps1 -SecondMonitor
 #>
 param(
     # hemtt launch profiles (the modset). Default: the default profile.
@@ -60,7 +66,9 @@ param(
     # Wait up to this many minutes for a running Arma or a loaded Ollama model to go away. 0: refuse to start.
     [int] $WaitMinutes = 0,
     # Don't check for a loaded Ollama model (when the GPU has room for both).
-    [switch] $NoGpuCheck
+    [switch] $NoGpuCheck,
+    # Open the game in a window on the second monitor.
+    [switch] $SecondMonitor
 )
 
 $ErrorActionPreference = 'Stop'
@@ -83,6 +91,31 @@ function Get-BusyReason {
         if ($models) { return "a local Ollama model is loaded ($($models -join ', ')) and holds the GPU" }
     }
     ''
+}
+
+# The game's arguments for a window in the middle of the second monitor; none without a second monitor.
+function Get-SecondMonitorArgs {
+    Add-Type -AssemblyName System.Windows.Forms
+    $screen = [System.Windows.Forms.Screen]::AllScreens | Where-Object { -not $_.Primary } | Select-Object -First 1
+    if (-not $screen) { Write-Warning 'No second monitor found - the game opens as usual'; return }
+    # room for the frame and the title bar around the picture
+    $area = $screen.WorkingArea
+    $w = [Math]::Min(1920, $area.Width - 20)
+    $h = [Math]::Min(1080, $area.Height - 50)
+    $x = $area.X + [Math]::Floor(($area.Width - $w) / 2)
+    $y = $area.Y + [Math]::Floor(($area.Height - $h) / 2)
+    $window = [ordered]@{ winX = $x; winY = $y; winWidth = $w; winHeight = $h; winDefWidth = $w; winDefHeight = $h; renderWidth = $w; renderHeight = $h; displayMode = 0 }
+
+    # The game writes its window back into its config file: give it a copy, not the user's own file
+    $own = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Arma 3\Arma3.cfg'
+    $config = @(if (Test-Path -LiteralPath $own) { Get-Content -LiteralPath $own -Encoding UTF8 } else { 'language="English";' })
+    $config = @($config | Where-Object { $_ -notmatch "^\s*($($window.Keys -join '|'))\s*=" })
+    $config = @($window.Keys | ForEach-Object { "$_=$($window[$_]);" }) + $config
+    $file = Join-Path $root '.hemttout\autotest\Arma3.cfg'
+    $null = New-Item -ItemType Directory -Force (Split-Path $file)
+    [System.IO.File]::WriteAllLines($file, [string[]]$config)
+    Write-Host "Second monitor: ${w}x${h} at $x,$y"
+    '-window', "-posX=$x", "-posY=$y", "-cfg=$file"
 }
 
 if ($Rpt) {
@@ -155,6 +188,11 @@ if ($Rpt) {
         $start = Get-Date
         $launchArgs = @('launch') + $Profiles + @($Mission)
         if ($Quick) { $launchArgs += '-Q' }
+        if ($SecondMonitor) {
+            $gameArgs = @(Get-SecondMonitorArgs)
+            # hemtt passes everything after -- to the game
+            if ($gameArgs) { $launchArgs += @('--') + $gameArgs }
+        }
         Write-Host "hemtt $($launchArgs -join ' ')"
         Push-Location $root
         # 'Continue' here: the game writes to stderr through hemtt, and when this script's output is redirected (*> file),
